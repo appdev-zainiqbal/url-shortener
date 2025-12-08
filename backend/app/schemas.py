@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional
 from datetime import datetime
 
@@ -11,8 +11,7 @@ class UserOut(BaseModel):
     email:str
     created_at: datetime
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 class UrlCreate(BaseModel):
     original_url:str
@@ -26,5 +25,14 @@ class UrlOut(BaseModel):
     created_at: datetime  
     user_id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
+
+
+class ClickOut(BaseModel):
+    id:int
+    url_id:int
+    user_agent:str
+    ip_address:str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
